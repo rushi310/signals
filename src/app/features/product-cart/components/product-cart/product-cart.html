@@ -1,6 +1,6 @@
 <div class="page">
   <div class="card">
-    <header class="card__header">
+    <header class="card-header">
       <div class="badge">🛒</div>
       <div>
         <h2 class="title">Product Cart</h2>
@@ -9,9 +9,9 @@
     </header>
 
     <label class="field">
-      <span class="field__label">Product</span>
+      <span class="field-label">Product</span>
       <div class="select-wrap">
-        <select (change)="onSelectedProduct($event)">
+        <select class="product-select" (change)="onSelectedProduct($event)">
           <option value="">Select a product…</option>
           @for (prod of productArr(); track prod.id) {
             <option [value]="prod.id">{{ prod.name }}</option>
@@ -22,41 +22,41 @@
 
     @if (selectedProduct(); as product) {
       <section class="product">
-        <div class="product__info">
-          <h3 class="product__name">{{ product.name }}</h3>
-          <p class="product__desc">{{ product.description }}</p>
+        <div class="product-info">
+          <h3 class="product-name">{{ product.name }}</h3>
+          <p class="product-desc">{{ product.description }}</p>
         </div>
-        <div class="product__price">₹{{ price() }}</div>
+        <div class="product-price">₹{{ price() }}</div>
       </section>
 
       <div class="qty">
-        <span class="field__label">Quantity</span>
+        <span class="field-label">Quantity</span>
         <div class="stepper">
-          <button type="button" class="stepper__btn" (click)="onQuantityDec()" [disabled]="quantity() <= 1" aria-label="Decrease quantity">−</button>
-          <input type="number" min="1" [value]="quantity()" (input)="onQuantityChange($event)" aria-label="Quantity">
-          <button type="button" class="stepper__btn" (click)="onQuantityInc()" aria-label="Increase quantity">+</button>
+          <button type="button" class="stepper-btn" (click)="onQuantityDec()" [disabled]="quantity() <= 1" aria-label="Decrease quantity">−</button>
+          <input type="number" class="qty-input" min="1" [value]="quantity()" (input)="onQuantityChange($event)" aria-label="Quantity">
+          <button type="button" class="stepper-btn" (click)="onQuantityInc()" aria-label="Increase quantity">+</button>
         </div>
       </div>
 
       <section class="summary">
-        <div class="summary__row">
+        <div class="summary-row">
           <span>Subtotal ({{ quantity() }} × ₹{{ price() }})</span>
           <span>₹{{ total() }}</span>
         </div>
-        <div class="summary__row summary__row--discount">
+        <div class="summary-row discount-row">
           <span>Discount <span class="pill">{{ discount() }}% off</span></span>
           <span>− ₹{{ discountAmount() }}</span>
         </div>
-        <div class="summary__divider"></div>
-        <div class="summary__row summary__row--total">
+        <div class="summary-divider"></div>
+        <div class="summary-row total-row">
           <span>Final amount</span>
-          <span>₹{{ finalTotal() }}</span>
+          <span class="total-amount">₹{{ finalTotal() }}</span>
         </div>
       </section>
     } @else {
       <div class="empty">
-        <div class="empty__icon">📦</div>
-        <p>No product selected yet.</p>
+        <div class="empty-icon">📦</div>
+        <p class="empty-text">No product selected yet.</p>
       </div>
     }
   </div>
