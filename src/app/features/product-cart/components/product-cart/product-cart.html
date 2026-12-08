@@ -1,0 +1,63 @@
+<div class="page">
+  <div class="card">
+    <header class="card__header">
+      <div class="badge">🛒</div>
+      <div>
+        <h2 class="title">Product Cart</h2>
+        <p class="subtitle">Pick a product and set the quantity</p>
+      </div>
+    </header>
+
+    <label class="field">
+      <span class="field__label">Product</span>
+      <div class="select-wrap">
+        <select (change)="onSelectedProduct($event)">
+          <option value="">Select a product…</option>
+          @for (prod of productArr(); track prod.id) {
+            <option [value]="prod.id">{{ prod.name }}</option>
+          }
+        </select>
+      </div>
+    </label>
+
+    @if (selectedProduct(); as product) {
+      <section class="product">
+        <div class="product__info">
+          <h3 class="product__name">{{ product.name }}</h3>
+          <p class="product__desc">{{ product.description }}</p>
+        </div>
+        <div class="product__price">₹{{ price() }}</div>
+      </section>
+
+      <div class="qty">
+        <span class="field__label">Quantity</span>
+        <div class="stepper">
+          <button type="button" class="stepper__btn" (click)="onQuantityDec()" [disabled]="quantity() <= 1" aria-label="Decrease quantity">−</button>
+          <input type="number" min="1" [value]="quantity()" (input)="onQuantityChange($event)" aria-label="Quantity">
+          <button type="button" class="stepper__btn" (click)="onQuantityInc()" aria-label="Increase quantity">+</button>
+        </div>
+      </div>
+
+      <section class="summary">
+        <div class="summary__row">
+          <span>Subtotal ({{ quantity() }} × ₹{{ price() }})</span>
+          <span>₹{{ total() }}</span>
+        </div>
+        <div class="summary__row summary__row--discount">
+          <span>Discount <span class="pill">{{ discount() }}% off</span></span>
+          <span>− ₹{{ discountAmount() }}</span>
+        </div>
+        <div class="summary__divider"></div>
+        <div class="summary__row summary__row--total">
+          <span>Final amount</span>
+          <span>₹{{ finalTotal() }}</span>
+        </div>
+      </section>
+    } @else {
+      <div class="empty">
+        <div class="empty__icon">📦</div>
+        <p>No product selected yet.</p>
+      </div>
+    }
+  </div>
+</div>
